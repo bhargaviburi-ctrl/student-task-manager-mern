@@ -6,6 +6,7 @@ const emptyForm = { title: "", description: "", priority: "Medium", dueDate: "" 
 export default function TaskForm({ editingTask, onSave, onCancel }) {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (editingTask) {
@@ -27,16 +28,20 @@ export default function TaskForm({ editingTask, onSave, onCancel }) {
 
   async function submit(event) {
     event.preventDefault();
+    if (isSubmitting) return;
     if (form.title.trim().length < 2) {
       setError("Please enter a task title with at least 2 characters.");
       return;
     }
     setError("");
+    setIsSubmitting(true);
     try {
       await onSave({ ...form, dueDate: form.dueDate || null });
       setForm(emptyForm);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -68,7 +73,7 @@ export default function TaskForm({ editingTask, onSave, onCancel }) {
       {error && <p className="error-message" role="alert">{error}</p>}
       <div className="form-actions">
         {editingTask && <button type="button" className="button button-light" onClick={onCancel}>Cancel</button>}
-        <button className="button button-primary" type="submit">
+        <button className="button button-primary" type="submit" disabled={isSubmitting}>
           {editingTask ? <Save size={17} /> : <Plus size={17} />}
           {editingTask ? "Save changes" : "Add task"}
         </button>

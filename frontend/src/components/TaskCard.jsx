@@ -1,9 +1,20 @@
 import { CalendarDays, Check, Pencil, Trash2 } from "lucide-react";
 
 export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
-  const due = task.dueDate
-    ? new Date(task.dueDate).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
+  const dueDate = typeof task.dueDate === "string" ? task.dueDate.slice(0, 10) : "";
+  const dueParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dueDate);
+  const dueValue = dueParts
+    ? new Date(Number(dueParts[1]), Number(dueParts[2]) - 1, Number(dueParts[3]))
+    : null;
+  const validDue = dueValue &&
+    dueParts &&
+    dueValue.getFullYear() === Number(dueParts[1]) &&
+    dueValue.getMonth() === Number(dueParts[2]) - 1 &&
+    dueValue.getDate() === Number(dueParts[3]);
+  const due = validDue
+    ? dueValue.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
     : "No due date";
+  const priority = typeof task.priority === "string" && task.priority ? task.priority : "Medium";
 
   return (
     <article className={`task-card ${task.status === "Completed" ? "is-completed" : ""}`}>
@@ -17,7 +28,7 @@ export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
       <div className="task-content">
         <div className="task-title-row">
           <h3>{task.title}</h3>
-          <span className={`priority priority-${task.priority.toLowerCase()}`}>{task.priority}</span>
+          <span className={`priority priority-${priority.toLowerCase()}`}>{priority}</span>
         </div>
         {task.description && <p className="task-description">{task.description}</p>}
         <div className="task-meta">

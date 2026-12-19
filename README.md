@@ -169,6 +169,7 @@ After running the app, capture screenshots of:
 Add screenshots to a folder such as `screenshots/` and embed them here, for example:
 
 `![Dashboard](screenshots/dashboard.png)`
+![CodeZero Review](screenshots/codezero-review.jpg)
 
 A short screen recording can also be linked here after you create and upload it.
 
@@ -183,11 +184,9 @@ Record 3–5 activities in this format:
 
 | Activity | What I asked Code0 to help with | What I independently checked | Final outcome |
 |---|---|---|---|
-| 1. React component | [Write your actual prompt] | [Describe what you checked] | [Actual result] |
-| 2. Express API | [Write your actual prompt] | [Test the endpoint and record result] | [Actual result] |
-| 3. MongoDB integration | [Write your actual prompt] | [Check saved documents in MongoDB] | [Actual result] |
-| 4. Validation/debugging | [Write your actual prompt] | [Try valid and invalid inputs] | [Actual result] |
-| 5. Refactoring/testing | [Write your actual prompt] | [Run tests/build and inspect changes] | [Actual result] |
+| 1. React component review | Review frontend/src/components | Inspected TaskCard.jsx and TaskForm.jsx for null handling, date formatting, and duplicate submissions | Found missing priority fallback, UTC date-shift issue, and double-submit risk. |
+| 2. Refactoring & bug fixes | Fix these 3 issues in TaskCard.jsx and TaskForm.jsx | Reviewed git diffs in both files and verified cd frontend; npm run build succeeded | Applied null-safe priority fallback, local calendar date parsing, and submit button disabling; production build passed. |
+
 
 ## Known limitations
 
