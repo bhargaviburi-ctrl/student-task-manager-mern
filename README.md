@@ -186,6 +186,7 @@ Record 3–5 activities in this format:
 |---|---|---|---|
 | 1. React component review | Review frontend/src/components | Inspected TaskCard.jsx and TaskForm.jsx for null handling, date formatting, and duplicate submissions | Found missing priority fallback, UTC date-shift issue, and double-submit risk. |
 | 2. Refactoring & bug fixes | Fix these 3 issues in TaskCard.jsx and TaskForm.jsx | Reviewed git diffs in both files and verified cd frontend; npm run build succeeded | Applied null-safe priority fallback, local calendar date parsing, and submit button disabling; production build passed. |
+| 3. Full-stack API flow trace | Explain how TaskForm.jsx sends data to the backend Express API and MongoDB model | Inspected backend/src/app.js, taskController.js, and Task.js | Mapped the complete request lifecycle from TaskForm to MongoDB persistence. |
 
 
 ## Known limitations
